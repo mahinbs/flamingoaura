@@ -1,133 +1,72 @@
-// import { publicUrlFor } from "../../../../globals/constants";
-import { register } from "swiper/element/bundle";
 import bannerone from "../../../assets/images/webdevelopmentbanner.webp";
-import bannertwo from "../../../assets/images/webdevelopmentbannertwo.webp";
 import appbannerone from "../../../assets/images/appdevelopmentbanner.webp";
-import apppbannertwo from "../../../assets/images/appdevelopementtwo.webp";
-register();
+import { ArrowRightIcon } from "../../elements/BrandIcons";
+import { useServiceQuery } from "../../../context/ServiceQueryContext";
 
 function Section({ page }) {
   const isWebDevelopment = Boolean(page === "web-development");
+  const { openServiceQuery } = useServiceQuery();
+
   return (
-    <>
-      <div className="sx-bnr-1-wrap-outer home-1-slider">
-        {/* swiper slides */}
-        <swiper-container
-          loop="true"
-          space-between="30"
-          effect="fade"
-          navigation-next-el=".swiper-button-next"
-          navigation-perv-el=".swiper-button-prev"
-          pagination-el=".swiper-pagination"
-          pagination-clickable="true"
-          autoplay-delay="7000"
-          autoplay-disable-on-interaction="true"
-          class="swiper-wrapper"
-        >
-          <swiper-slide
-            class="sx-bnr-1-wrap swiper-slide overlay-overlay position-relative"
-            style={{
-              backgroundImage: `url(${
-                isWebDevelopment ? bannertwo : appbannerone
-              })`,
-              // zIndex: 1,
-            }}
-          >
-            <div className="sx-bg-overlay opacity-0 sx-bg-primary position-relative" />
-            <div className="container">
-              <div className="sx-bnr-1-content">
-                <span
-                  className="sx-bnr-1-small-title"
-                  data-swiper-parallax="-300"
-                >
-                  We are Focused
-                </span>
-                <h2 className="sx-bnr-1-large-title">
-                  {isWebDevelopment
-                    ? "Crafting Visually Stunning and User-Friendly Websites"
-                    : "Innovative Apps That Elevate Your Business"}
-                </h2>
-                <div className="sx-bnr-1-info">
-                  {isWebDevelopment
-                    ? "Transforming your vision into an engaging online presence that captivates and converts"
-                    : "Transforming your ideas into high-performance mobile and web applications"}
-                </div>
-                <div className="sx-bnr-readmore">
-                  <a
-                    href="#contact"
-                    className="site-button sx-btn-primary icon"
-                  >
-                    <i className="fa  fa-long-arrow-right" />
-                    Get Started
-                  </a>
-                </div>
-              </div>
-            </div>
-            <div className="sx-bnr-text-masking">
-              <div className="light">
-                <h1 className="animate-charcter">Flamingo</h1>
-              </div>
-            </div>
-          </swiper-slide>
-          <swiper-slide
-            class="sx-bnr-1-wrap swiper-slide overlay-overlay"
-            style={{
-              backgroundImage: `url(${
-                isWebDevelopment ? bannerone : apppbannertwo
-              })`,
-            }}
-          >
-            <div className="sx-bg-overlay opacity-0 sx-bg-primary" />
-            <div className="container">
-              <div className="sx-bnr-1-content">
-                <span
-                  className="sx-bnr-1-small-title"
-                  data-swiper-parallax="-300"
-                >
-                  We are the finest
-                </span>
-                <h2 className="sx-bnr-1-large-title">
-                  {isWebDevelopment
-                    ? "Crafting Visually Stunning and User-Friendly Websites"
-                    : "Innovative Apps That Elevate Your Business"}
-                </h2>
-                <div className="sx-bnr-1-info">
-                  {isWebDevelopment
-                    ? "Transforming your vision into an engaging online presence that captivates and converts"
-                    : "Transforming your ideas into high-performance mobile and web applications"}
-                </div>
-                <div className="sx-bnr-readmore">
-                  <a
-                    href="#contact"
-                    className="site-button sx-btn-primary icon"
-                  >
-                    <i className="fa  fa-long-arrow-right" />
-                    Read More
-                  </a>
-                </div>
-                {/* <div className="sx-bnr-video">
-                  <a
-                    href="https://www.youtube.com/watch?v=c1XNqw2gSbU"
-                    className="mfp-video circle"
-                  >
-                    <i className="flaticon-play" />
-                  </a>
-                </div> */}
-              </div>
-            </div>
-            <div className="sx-bnr-text-masking">
-              <div className="light">
-                <h1 className="sx-title">Flamingo</h1>
-              </div>
-            </div>
-          </swiper-slide>
-        </swiper-container>
-        {/* !swiper slides */}
-        {/* Add Arrows */}
-        <div className="swiper-button-prev" />
-        <div className="swiper-button-next" />
+    <section
+      className="fa-hero"
+      style={{ minHeight: "82vh" }}
+    >
+      <div className="fa-hero-ambient" aria-hidden="true">
+        <div className="fa-hero-grid-lines" />
+        <div className="fa-hero-glow-pink" />
+        <div className="fa-hero-glow-cyan" />
       </div>
-    </>
+
+      <div className="fa-hero-container">
+        <div className="fa-split-grid">
+          <div>
+            <div className="fa-hero-eyebrow">
+              <span className="fa-hero-eyebrow-dot" />
+              <span>We are Focused</span>
+            </div>
+            <h1 className="fa-hero-title">
+              {isWebDevelopment
+                ? "Crafting Visually Stunning and User-Friendly Websites"
+                : "Innovative Apps That Elevate Your Business"}
+            </h1>
+            <p className="fa-hero-desc">
+              {isWebDevelopment
+                ? "Transforming your vision into an engaging online presence that captivates and converts"
+                : "Transforming your ideas into high-performance mobile and web applications"}
+            </p>
+            <div className="fa-hero-actions">
+              <a href="#contact" className="fa-btn-primary">
+                <span>Get Started</span>
+                <ArrowRightIcon size={16} />
+              </a>
+              <button
+                type="button"
+                className="fa-btn-ghost"
+                onClick={() =>
+                  openServiceQuery({
+                    category: "Core Digital & AI",
+                    serviceName: isWebDevelopment
+                      ? "Web Development Services"
+                      : "App Development Services",
+                  })
+                }
+              >
+                <span>Enquire Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="fa-media-frame">
+            <img
+              src={isWebDevelopment ? bannerone : appbannerone}
+              alt={isWebDevelopment ? "Web Development" : "App Development"}
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

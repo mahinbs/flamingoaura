@@ -1,85 +1,57 @@
 import ItodoImage from "../../elements/itodo-img";
 import { Link } from "react-router-dom";
-import {
-  appPortfolio,
-  publicUrlFor,
-  webPortfolio,
-} from "../../../globals/constants";
+import { appPortfolio, webPortfolio } from "../../../globals/constants";
 
 function Portfolio({ page }) {
   const isWebDevelopment = Boolean(page === "web-development");
-  let portfolio = page === "web-development" ? webPortfolio : appPortfolio;
+  const portfolio = isWebDevelopment ? webPortfolio : appPortfolio;
+
   return (
-    <>
-      <div
-        className="section-full p-t110 p-b80"
-        style={{
-          backgroundImage: `url(${publicUrlFor(
-            "images/services/bg-img.webp"
-          )})`,
-        }}
-      >
-        <div className="container">
-          {/*Large Title*/}
-          <div className="large-title-block sx-all-white">
-            <div className="row">
-              <div className="col-lg-6 col-md-6">
-                {/* TITLE START */}
-                <div className="section-head left">
-                  <div className="sx-head-s-title">Portfolio</div>
-                  <div className="sx-head-l-title">
-                    <h2 className="sx-title" style={{ color: "#fff" }}>
-                      {isWebDevelopment
-                        ? "Showcasing My Work"
-                        : "Apps That Make a Difference"}
-                    </h2>
-                  </div>
-                </div>
-                {/* TITLE END */}
+    <section className="fa-section fa-section--navy">
+      <div className="fa-container">
+        <div className="fa-section-head">
+          <div className="fa-kicker">Portfolio</div>
+          <h2 className="fa-heading">
+            {isWebDevelopment
+              ? "Showcasing My Work"
+              : "Apps That Make a Difference"}
+          </h2>
+        </div>
+
+        <div className="fa-cards-grid-3">
+          {portfolio.map(({ title, img, link, projectId }) => (
+            <article key={title} className="fa-why-card">
+              <div className="fa-why-media">
+                <ItodoImage src={img} alt={title} loading="lazy" />
               </div>
-            </div>
-          </div>
-          <div className="section-content">
-            <div className="portfolio_grid">
-              {portfolio.map(({ title, img, link, projectId }) => (
-                <div key={title} className="item">
-                  <div className="sx-service-bx-2">
-                    <div className="sx-icon-box-wraper">
-                      <div className="sx-img-bx">
-                        <span className="sx-img-bx-media">
-                          <ItodoImage src={img} alt="image" />
-                        </span>
-                        <div className="p-2">
-                          <p className="sx-why-ch-category">{title}</p>
-                          <div className="d-flex gap-2">
-                            <Link
-                              to={`/portfolio/${projectId}`}
-                              className="site-button sx-btn-secondary text-black icon sx-btn-md mt-2"
-                            >
-                              View Details
-                            </Link>
-                            {link && (
-                              <a
-                                href={link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="site-button sx-btn-primary text-white icon sx-btn-md mt-2"
-                              >
-                                Live Demo
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+              <div className="fa-why-body" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 16 }}>
+                <h3 className="fa-card-title" style={{ margin: 0 }}>{title}</h3>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                  <Link
+                    to={`/portfolio/${projectId}`}
+                    className="fa-btn-ghost"
+                    style={{ padding: "9px 16px", fontSize: 12 }}
+                  >
+                    View Details
+                  </Link>
+                  {link && (
+                    <a
+                      href={link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="fa-btn-primary"
+                      style={{ padding: "9px 16px", fontSize: 12 }}
+                    >
+                      Live Demo
+                    </a>
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-    </>
+    </section>
   );
 }
 
