@@ -3,7 +3,6 @@ import { lazy, useRef } from "react";
 import ContactForm from "../app/landingPage/components/ContactForm";
 import JoinHappyCustomers from "../app/components/JoinHappyCustomers";
 import WhatsAppButton from "../app/elements/WhatsAppButton";
-import ScrollToTopButton from "../app/elements/ScrollToTopButton";
 const LandingHeader = lazy(() =>
   import("../app/sections/common/LandingHeader")
 );
@@ -80,7 +79,12 @@ function RootLandingLayout({ setLoading }) {
         </div>
 
         <Footer />
-        <ScrollToTopButton />
+        {/* <!-- BUTTON TOP START --> */}
+        <button className="scroltop">
+          <span className="fa fa-angle-up  relative" id="btn-vibrate"></span>
+        </button>
+        
+        {/* WhatsApp Button */}
         <WhatsAppButton />
       </div>
     </>
