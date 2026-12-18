@@ -1,35 +1,38 @@
-import { useEffect } from "react";
-import SectionWelcomeLanding from "../../sections/home/index/section-welcome-landing";
 import SectionSlider1 from "../../sections/home/index/section-slider1";
-import SectionWhyChooseGlobal from "../../sections/home/index/section-why-choose-global";
-import CapabilityMarquee from "../services/CapabilityMarquee";
+import SectionAboutCompany1 from "../../sections/home/index/section-about-company1";
+import SectionWhyChooseUs1 from "../../sections/home/index/section-why-choose-us1";
+import SectionServiceCategories from "../../sections/home/index/section-service-categories";
+// import SectionVideo1 from "../../sections/home/index/section-video1";
+// import SectionPricing1 from "../../sections/home/index/section-pricing1";
+// import SectionClients1 from "../../sections/home/index/section-clients1";
+// import SectionCaseStudy1 from "../../sections/home/index/section-case-study1";
+import SectionBlogs1 from "../../sections/home/index/section-blogs1";
+import { useEffect } from "react";
 import { loadScript } from "../../../globals/constants";
-import { useDesignMode } from "../../../context/DesignModeContext";
+import Sectionourresult from "../../sections/home/index/section-our-result";
+import SectionTestimonials3 from "../../sections/common/section-testimonials3";
 
-function Home1Page({ forcedAnimationMode = null, forcedPaused = false }) {
-  const { designMode } = useDesignMode();
-
+function Home1Page() {
   useEffect(() => {
-    if (designMode === "original") {
-      loadScript("js/custom.js");
-    }
-  }, [designMode]);
+    loadScript("js/custom.js");
+  });
 
   return (
     <>
-      {/* 1. Landing Page: Welcome to Flamingo + About Flamingo Highlights */}
-      <SectionWelcomeLanding />
+      <SectionSlider1 />
+      <SectionAboutCompany1 />
+      {/* <SectionServices1 /> */}
+      <SectionWhyChooseUs1 />
+      <SectionServiceCategories />
 
-      {/* 2. Why Choose Us (USA, UK, UAE, Qatar & Canada) */}
-      <SectionWhyChooseGlobal />
-
-      {/* 3. Complete 3D Blueprint Animation & Hero Section */}
-      <SectionSlider1
-        forcedAnimationMode={forcedAnimationMode}
-        forcedPaused={forcedPaused}
-      />
-
-      <CapabilityMarquee />
+      {/* <SectionVideo1 /> */}
+      {/* <SectionPricing1 /> */}
+      {/* <SectionClients1 /> */}
+      {/* <SectionCaseStudy1 /> */}
+      <SectionBlogs1 />
+      <Sectionourresult />
+      {/* <SectionTestimonials/> */}
+      <SectionTestimonials3/>
     </>
   );
 }
