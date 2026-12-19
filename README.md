@@ -1,70 +1,62 @@
-# Getting Started with Create React App
+# Flamingo Aura — Vercel Deployment
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is a Create React App website configured for deployment on Vercel.
 
-## Available Scripts
+## Requirements
 
-In the project directory, you can run:
+- Node.js 20.x (see `.nvmrc` and `package.json`)
+- npm 10 or newer
+- A Vercel account
 
-### `npm start`
+## Run locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm ci
+npm start
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Production build
 
-### `npm test`
+```bash
+npm ci
+npm run build
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The production output is generated in `build/`.
 
-### `npm run build`
+## Deploy to Vercel
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Extract this ZIP.
+2. Push the extracted project to a new GitHub repository.
+3. In Vercel, select **Add New → Project** and import that repository.
+4. Keep the detected framework as **Create React App** and confirm:
+   - Install command: `npm ci`
+   - Build command: `npm run build`
+   - Output directory: `build`
+5. Add the environment variables below in **Project → Settings → Environment Variables**.
+6. Deploy. After changing environment variables, trigger a new deployment.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+`vercel.json` contains the SPA fallback for React Router, excluding `/api/*` so the serverless function remains reachable. The `/api/send-email` function is included in this repository.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Environment variables
 
-### `npm run eject`
+Set these in Vercel. Do not commit real secrets to Git.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Variable | Required | Purpose |
+|---|---|---|
+| `MAIL_TO` | Recommended | Destination inbox; defaults to `info@flamingoaura.com` |
+| `RESEND_API_KEY` | Optional | Resend API key. If set, email is sent through Resend |
+| `MAIL_FROM` | Optional | Verified sender identity for Resend; defaults to Resend's onboarding sender |
+| `EXCEL_WEBHOOK_URL` | Optional | Server-side Power Automate / Google Apps Script webhook |
+| `REACT_APP_EMAIL_ENDPOINT` | Optional | Browser endpoint; defaults in source to the site's `/api/send-email` route |
+| `REACT_APP_EXCEL_WEBHOOK_URL` | Optional | Optional browser-side spreadsheet webhook |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+For production email delivery, configure `RESEND_API_KEY` and a sender domain verified in Resend, then set `MAIL_FROM` to an address on that verified domain. Keep `RESEND_API_KEY` server-side; never prefix it with `REACT_APP_`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Notes
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Contact and service inquiry submissions use `/api/send-email` first and retain the existing relay fallback.
+- The email API only sends to `MAIL_TO` (or the site's default inbox); visitors cannot choose an arbitrary recipient.
+- Spreadsheet sync is optional. Configure `EXCEL_WEBHOOK_URL` for server-side sync across visitors.
+- The admin inquiry export currently stores inquiry records in the visitor's browser storage; it is not a shared server database.
+- Do not add `.env` files or API keys to the ZIP or Git repository.
