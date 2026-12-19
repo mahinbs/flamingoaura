@@ -1,7 +1,7 @@
-import React from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { portfolioDetails } from '../../../globals/constants';
-import ItodoImage from '../../elements/itodo-img';
+import React from "react";
+import { useParams, Link } from "react-router-dom";
+import { portfolioDetails } from "../../../globals/constants";
+import ItodoImage from "../../elements/itodo-img";
 
 const PortfolioDetails = () => {
   const { id } = useParams();
@@ -9,226 +9,186 @@ const PortfolioDetails = () => {
 
   if (!project) {
     return (
-      <div className="section-full p-t110 p-b80">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-8 text-center">
-              <h2>Project Not Found</h2>
-              <p>The project you're looking for doesn't exist.</p>
-              <Link to="/portfolio" className="btn btn-primary">
-                Back to Portfolio
-              </Link>
-            </div>
-          </div>
+      <section className="fa-section" style={{ paddingTop: 160 }}>
+        <div className="fa-container" style={{ textAlign: "center" }}>
+          <h2 className="fa-heading">Project Not Found</h2>
+          <p className="fa-lead" style={{ marginBottom: 28 }}>
+            The project you&apos;re looking for doesn&apos;t exist.
+          </p>
+          <Link to="/web-development" className="fa-btn-primary">
+            Back to Portfolio
+          </Link>
         </div>
-      </div>
+      </section>
     );
   }
 
+  const backRoute =
+    project.category === "App Development"
+      ? "/app-development"
+      : "/web-development";
+
   return (
-    <div className="page-wraper" style={{ backgroundColor: '#1a1a1a', color: '#ffffff' }}>
+    <div style={{ backgroundColor: "var(--fa-black)", color: "var(--fa-white)" }}>
       {/* Hero Section */}
-      <div className="section-full p-t110 p-b80" style={{ background: 'linear-gradient(135deg, #2d3748 0%, #1a202c 100%)' }}>
-        <div className="container">
-          <div className="row align-items-center">
-            <div className="col-lg-6">
-              <div className="sx-head-s-title" style={{ color: '#a0aec0', marginBottom: '10px' }}>
-                {project.category}
-              </div>
-              <h1 className="sx-title" style={{ color: '#ffffff', marginBottom: '20px' }}>
+      <section
+        className="fa-section fa-section--navy"
+        style={{ paddingTop: 150, paddingBottom: 80 }}
+      >
+        <div className="fa-container">
+          <div className="fa-split-grid">
+            <div>
+              <div className="fa-kicker">{project.category}</div>
+              <h1 className="fa-heading" style={{ fontSize: "clamp(2rem, 3.8vw, 3.2rem)" }}>
                 {project.title}
               </h1>
-              <p style={{ color: '#e2e8f0', fontSize: '18px', marginBottom: '30px' }}>
+              <p className="fa-lead" style={{ marginBottom: 24 }}>
                 {project.overview}
               </p>
-              <div className="d-flex gap-3 mb-4">
-                <span className="badge" style={{ backgroundColor: '#4a5568', color: '#ffffff', padding: '8px 16px' }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 28 }}>
+                <span
+                  style={{
+                    background: "var(--fa-surface)",
+                    border: "1px solid var(--fa-border)",
+                    padding: "8px 14px",
+                    borderRadius: 999,
+                    fontSize: 13,
+                    color: "var(--fa-cyan)",
+                  }}
+                >
                   Duration: {project.duration}
                 </span>
-                <span className="badge" style={{ backgroundColor: '#4a5568', color: '#ffffff', padding: '8px 16px' }}>
+                <span
+                  style={{
+                    background: "var(--fa-surface)",
+                    border: "1px solid var(--fa-border)",
+                    padding: "8px 14px",
+                    borderRadius: 999,
+                    fontSize: 13,
+                    color: "var(--fa-cyan)",
+                  }}
+                >
                   Team: {project.team}
                 </span>
               </div>
               {project.link && (
-                <a 
-                  href={project.link} 
-                  target="_blank" 
+                <a
+                  href={project.link}
+                  target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn-lg"
-                  style={{ backgroundColor: '#667eea', color: '#ffffff', border: 'none' }}
+                  className="fa-btn-primary"
                 >
-                  View Live Project
+                  <span>View Live Project</span>
+                  <i className="fa fa-external-link" aria-hidden="true" />
                 </a>
               )}
             </div>
-            <div className="col-lg-6">
-              <div className="text-center">
-                <ItodoImage 
-                  src={project.img} 
-                  alt={project.title}
-                  style={{ 
-                    maxWidth: '100%', 
-                    height: 'auto',
-                    borderRadius: '10px',
-                    boxShadow: '0 20px 40px rgba(0,0,0,0.3)'
-                  }}
-                />
-              </div>
+            <div className="fa-media-frame">
+              <ItodoImage
+                src={project.img}
+                alt={project.title}
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Overview Section */}
-      <div className="section-full p-t80 p-b80" style={{ backgroundColor: '#2d3748' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="sx-title" style={{ color: '#ffffff' }}>Project Overview</h2>
-                <div className="sx-head-s-title" style={{ color: '#a0aec0' }}>Understanding the Vision</div>
+      {/* Tech Stack */}
+      <section className="fa-section">
+        <div className="fa-container">
+          <div className="fa-section-head fa-section-head--center">
+            <div className="fa-kicker">Tools &amp; Technologies Used</div>
+            <h2 className="fa-heading">Technology Stack</h2>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+              gap: 16,
+            }}
+          >
+            {project.techStack.map((tech) => (
+              <div
+                key={tech}
+                className="fa-card"
+                style={{ padding: "20px 22px", textAlign: "center" }}
+              >
+                <span style={{ fontWeight: 600, color: "var(--fa-white)" }}>
+                  {tech}
+                </span>
               </div>
-              <p style={{ fontSize: '18px', lineHeight: '1.8', color: '#e2e8f0' }}>
-                {project.overview}
-              </p>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Tech Stack Section */}
-      <div className="section-full p-t80 p-b80" style={{ backgroundColor: '#1a202c' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="sx-title" style={{ color: '#ffffff' }}>Technology Stack</h2>
-                <div className="sx-head-s-title" style={{ color: '#a0aec0' }}>Tools & Technologies Used</div>
+      {/* Key Features */}
+      <section className="fa-section fa-section--navy">
+        <div className="fa-container">
+          <div className="fa-section-head fa-section-head--center">
+            <div className="fa-kicker">What Makes It Special</div>
+            <h2 className="fa-heading">Key Features</h2>
+          </div>
+          <div className="fa-cards-grid-3">
+            {project.features.map((feature) => (
+              <div key={feature} className="fa-card" style={{ padding: 24 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <i
+                    className="fa fa-check-circle"
+                    style={{ color: "var(--fa-cyan)" }}
+                    aria-hidden="true"
+                  />
+                  <span style={{ fontWeight: 600, color: "var(--fa-white)" }}>
+                    {feature}
+                  </span>
+                </div>
               </div>
-              <div className="row">
-                {project.techStack.map((tech, index) => (
-                  <div key={index} className="col-lg-3 col-md-4 col-sm-6 mb-3">
-                    <div className="sx-service-bx-2 text-center p-3" style={{ backgroundColor: '#2d3748', borderRadius: '8px', boxShadow: '0 5px 15px rgba(0,0,0,0.3)', border: '1px solid #4a5568' }}>
-                      <div className="sx-icon-box-wraper">
-                        <div className="sx-why-ch-category" style={{ color: '#e2e8f0' }}>{tech}</div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Features Section */}
-      <div className="section-full p-t80 p-b80" style={{ backgroundColor: '#2d3748' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="sx-title" style={{ color: '#ffffff' }}>Key Features</h2>
-                <div className="sx-head-s-title" style={{ color: '#a0aec0' }}>What Makes It Special</div>
-              </div>
-              <div className="row">
-                {project.features.map((feature, index) => (
-                  <div key={index} className="col-lg-4 col-md-6 mb-4">
-                    <div className="sx-service-bx-2 p-4" style={{ backgroundColor: '#1a202c', borderRadius: '8px', boxShadow: '0 5px 15px rgba(0,0,0,0.3)', height: '100%', border: '1px solid #4a5568' }}>
-                      <div className="sx-icon-box-wraper">
-                        <div className="sx-why-ch-category text-center" style={{ color: '#e2e8f0' }}>
-                          <i className="fa fa-check-circle text-success me-2"></i>
-                          {feature}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* Challenge / Process / Solution */}
+      <section className="fa-section">
+        <div className="fa-container">
+          <div className="fa-cards-grid-3">
+            <article className="fa-card">
+              <div className="fa-kicker">What We Had to Solve</div>
+              <h3 className="fa-card-title">The Challenge</h3>
+              <p className="fa-card-text">{project.challenge}</p>
+            </article>
+            <article className="fa-card">
+              <div className="fa-kicker">How We Approached It</div>
+              <h3 className="fa-card-title">Our Process</h3>
+              <p className="fa-card-text">{project.process}</p>
+            </article>
+            <article className="fa-card">
+              <div className="fa-kicker">What We Delivered</div>
+              <h3 className="fa-card-title">The Solution</h3>
+              <p className="fa-card-text">{project.solution}</p>
+            </article>
           </div>
         </div>
-      </div>
-
-      {/* Challenge Section */}
-      <div className="section-full p-t80 p-b80" style={{ backgroundColor: '#1a202c' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-10 mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="sx-title" style={{ color: '#ffffff' }}>The Challenge</h2>
-                <div className="sx-head-s-title" style={{ color: '#a0aec0' }}>What We Had to Solve</div>
-              </div>
-              <div className="sx-service-bx-2 p-5" style={{ backgroundColor: '#2d3748', borderRadius: '10px', boxShadow: '0 10px 30px rgba(0,0,0,0.3)', border: '1px solid #4a5568' }}>
-                <p style={{ fontSize: '18px', lineHeight: '1.8', color: '#e2e8f0', margin: 0 }}>
-                  {project.challenge}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Process Section */}
-      <div className="section-full p-t80 p-b80" style={{ backgroundColor: '#2d3748' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-10 mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="sx-title" style={{ color: '#ffffff' }}>Our Process</h2>
-                <div className="sx-head-s-title" style={{ color: '#a0aec0' }}>How We Approached It</div>
-              </div>
-              <div className="sx-service-bx-2 p-5" style={{ backgroundColor: '#1a202c', borderRadius: '10px', boxShadow: '0 10px 30px rgba(0,0,0,0.3)', border: '1px solid #4a5568' }}>
-                <p style={{ fontSize: '18px', lineHeight: '1.8', color: '#e2e8f0', margin: 0 }}>
-                  {project.process}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Solution Section */}
-      <div className="section-full p-t80 p-b80" style={{ backgroundColor: '#1a202c' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-10 mx-auto">
-              <div className="text-center mb-5">
-                <h2 className="sx-title" style={{ color: '#ffffff' }}>The Solution</h2>
-                <div className="sx-head-s-title" style={{ color: '#a0aec0' }}>What We Delivered</div>
-              </div>
-              <div className="sx-service-bx-2 p-5" style={{ backgroundColor: '#2d3748', borderRadius: '10px', boxShadow: '0 10px 30px rgba(0,0,0,0.3)', border: '1px solid #4a5568' }}>
-                <p style={{ fontSize: '18px', lineHeight: '1.8', color: '#e2e8f0', margin: 0 }}>
-                  {project.solution}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       {/* Call to Action */}
-      <div className="section-full p-t80 p-b80" style={{ background: 'linear-gradient(135deg, #2d3748 0%, #1a202c 100%)' }}>
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-8 mx-auto text-center">
-              <h2 style={{ color: '#ffffff', marginBottom: '20px' }}>
-                Ready to Start Your Project?
-              </h2>
-              <p style={{ color: '#e2e8f0', fontSize: '18px', marginBottom: '30px' }}>
-                Let's discuss how we can help bring your vision to life.
-              </p>
-              <div className="d-flex gap-3 justify-content-center">
-                <Link to="/contact" className="btn btn-lg" style={{ backgroundColor: '#667eea', color: '#ffffff', border: 'none' }}>
-                  Get In Touch
-                </Link>
-                <Link to="/portfolio" className="btn btn-lg" style={{ backgroundColor: 'transparent', color: '#ffffff', border: '2px solid #667eea' }}>
-                  View More Projects
-                </Link>
-              </div>
-            </div>
+      <section className="fa-section fa-section--navy">
+        <div className="fa-container" style={{ textAlign: "center" }}>
+          <h2 className="fa-heading">Ready to Start Your Project?</h2>
+          <p className="fa-lead" style={{ marginBottom: 28 }}>
+            Let&apos;s discuss how we can help bring your vision to life.
+          </p>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
+            <Link to="/contact-us" className="fa-btn-primary">
+              Get In Touch
+            </Link>
+            <Link to={backRoute} className="fa-btn-ghost">
+              View More Projects
+            </Link>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 };

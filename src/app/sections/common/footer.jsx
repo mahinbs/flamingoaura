@@ -1,238 +1,273 @@
 import { NavLink } from "react-router-dom";
 import { companyDetails } from "../../../globals/constants";
+import { useDesignMode } from "../../../context/DesignModeContext";
+import { useServiceQuery } from "../../../context/ServiceQueryContext";
+import {
+  ArrowRightIcon,
+  EmailIcon,
+  LocationIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+} from "../../elements/BrandIcons";
+
 function Footer() {
-  return (
-    <>
-      <footer
-        className="site-footer footer-dark"
-        style={{ background: "gray" }}
-      >
-        {/* <div className="sx-f-nl-section">
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-lg-6 col-md-12">
-                                <h2 className="sx-f-title">
-                                    You too join my communities.
-                                </h2>
-                            </div>
-                            <div className="col-lg-6 col-md-12">
-                                <div className="sx-nl-form">
-                                    <form>
-                                        <div className="sx-nl-form-inner">
-                                            <input type="text" className="sx-nl-form-input" placeholder="infomela.Itodo@gmail.com" />
-                                            <button className="sx-nl-form-btn"><i className="flaticon-back-left" /></button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> */}
-        {/* FOOTER BLOCKES START */}
+  const { designMode } = useDesignMode();
+  const { openServiceQuery } = useServiceQuery();
+
+  if (designMode === "original") {
+    return (
+      <footer className="site-footer footer-dark" style={{ background: "gray" }}>
         <div className="footer-top">
           <div className="container">
-            <div className="row ">
-              {/* ABOUT COMPANY */}
-              <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6">
-                <div className="widget widget_about">
-                  <div className="logo-footer clearfix p-b15">
-                    {/* <NavLink to="/index" className="sx-text-primary"> */}
-                    <span style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", lineHeight: 1 }}>
-                      <img src="/logo-mark.png" alt="Flamingoaura Private Limited" style={{ height: 84, width: "auto" }} />
-                      <span style={{ marginTop: 8, fontSize: 13, fontWeight: 500, letterSpacing: "0.05em", color: "#63bccb", whiteSpace: "nowrap" }}>Flamingoaura Private Limited</span>
-                    </span>
-                    {/* </NavLink> */}
-                  </div>
-                  <p>
-                    Empowering growth through innovation and commitment. At
-                    Flamingo, we deliver solutions that drive success and build
-                    lasting partnerships. Your journey, our expertise.
-                  </p>
-                  <div className="widget_about-call-section">
-                    <div className="sx-f-call-icon">
-                      <i className="flaticon-telephone" />
-                    </div>
-                    <div className="sx-f-call-section">
-                      <span>Contact us 24/7</span>
-                      <a href={`tel:${companyDetails.number}`}>
-                        {companyDetails.number}
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              {/* EXPLORE LINKS */}
-              {/* <div className="col-xl-2 col-lg-3 col-md-6 col-sm-6 col-6 col">
-                <div className="widget widget_services">
-                  <h4 className="sx-f-title">Explore Links</h4>
-                  <ul>
-                    <li>
-                      <NavLink to="/services">Our Services</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/team">Meet Our Team</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/portfolio">Our Portfolio</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/contact-us">Contact</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/blogs">News</NavLink>
-                    </li>
-                  </ul>
-                </div>
-              </div> */}
-              {/* USEFUL LINK */}
-              {/* <div className="col-xl-2 col-lg-3 col-md-6 col-sm-6 col-6 col">
-                <div className="widget widget_services">
-                  <h4 className="sx-f-title">Useful Links</h4>
-                  <ul>
-                    <li>
-                      <NavLink to="/mission">Mission &amp; Vision</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/why-choose-us">Why Choose Us</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/portfolio">Portfolio</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/portfolio2">Case Studies</NavLink>
-                    </li>
-                    <li>
-                      <NavLink to="/portfolio/detail">Case Studies V2</NavLink>
-                    </li>
-                  </ul>
-                </div>
-              </div> */}
-              {/* SOLUTIONS */}
-              <div className="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12 col footer-col-3">
-                <div className="widget widget_info">
-                  <h4 className="sx-f-title">Solutions</h4>
-                  <ul>
-                    <li>
-                      <div className="widget-info-icon">
-                        <i className="flaticon-phone" />
-                      </div>
-                      <div className="widget-info-detail">
-                        <a href={`tel:${companyDetails.number}`}>
-                          {companyDetails.number}
-                        </a>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="widget-info-icon">
-                        <i className="flaticon-email" />
-                      </div>
-                      <div className="widget-info-detail">
-                        <p>{companyDetails.email}</p>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="widget-info-icon">
-                        <i className="flaticon-maps-and-flags" />
-                      </div>
-                      <div className="widget-info-detail">
-                        <p>{companyDetails.address}</p>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              {/* CONTACT US */}
-              {/* <div className="col-xl-3 col-lg-3 col-md-6 col-sm-6">
-                <div className="widget widget_insta-gallery">
-                  <h4 className="sx-f-title">Instagram</h4>
-                  <ul>
-                    <li>
-                      <div className="sx-f-insta">
-                        <NavLink to="/gallery">
-                          <ItodoImage src="images/f-insta/pic1.jpg" alt="#" />
-                          <i className="feather-instagram" />
-                        </NavLink>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="sx-f-insta">
-                        <NavLink to="/gallery">
-                          <ItodoImage src="images/f-insta/pic2.jpg" alt="#" />
-                          <i className="feather-instagram" />
-                        </NavLink>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="sx-f-insta">
-                        <NavLink to="/gallery">
-                          <ItodoImage src="images/f-insta/pic3.jpg" alt="#" />
-                          <i className="feather-instagram" />
-                        </NavLink>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="sx-f-insta">
-                        <NavLink to="/gallery">
-                          <ItodoImage src="images/f-insta/pic4.jpg" alt="#" />
-                          <i className="feather-instagram" />
-                        </NavLink>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="sx-f-insta">
-                        <NavLink to="/gallery">
-                          <ItodoImage src="images/f-insta/pic5.jpg" alt="#" />
-                          <i className="feather-instagram" />
-                        </NavLink>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="sx-f-insta">
-                        <NavLink to="/gallery">
-                          <ItodoImage src="images/f-insta/pic6.jpg" alt="#" />
-                          <i className="feather-instagram" />
-                        </NavLink>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-              </div> */}
+            <div className="sx-f-copy">
+              © {new Date().getFullYear()} by{" "}
+              <NavLink to="/">Flamingoaura Private Limited.</NavLink> All rights
+              reserved.
             </div>
           </div>
         </div>
-        <div className="sx-f-bottom-section">
-          <div className="sx-f-social">
-            <ul>
+      </footer>
+    );
+  }
+
+  return (
+    <footer className="fa-footer">
+      <div className="fa-container">
+        <div className="fa-footer-grid">
+          <div>
+            <NavLink
+              to="/"
+              className="fa-brand-link"
+              style={{ marginBottom: 20 }}
+            >
+              <img
+                src="/logo-mark.png"
+                alt="Flamingoaura Private Limited"
+                style={{ height: 56, width: "auto" }}
+              />
+              <span className="fa-brand-text">
+                <span className="fa-brand-name">
+                  Flamingoaura Private Limited
+                </span>
+              </span>
+            </NavLink>
+            <p className="fa-lead" style={{ maxWidth: 420, fontSize: 15 }}>
+              Empowering growth through innovation and commitment. At Flamingo,
+              we deliver solutions that drive success and build lasting
+              partnerships. Your journey, our expertise.
+            </p>
+            <div
+              style={{
+                marginTop: 24,
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: 14,
+              }}
+            >
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
+                <span className="fa-contact-info-icon" style={{ borderRadius: "50%" }}>
+                  <PhoneIcon size={18} />
+                </span>
+                <div>
+                  <div
+                    style={{
+                      fontSize: 12,
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      color: "var(--fa-muted)",
+                    }}
+                  >
+                    Contact us 24/7
+                  </div>
+                  <a
+                    href={`tel:${companyDetails.number}`}
+                    style={{
+                      fontSize: 17,
+                      fontWeight: 600,
+                      color: "var(--fa-white)",
+                      textDecoration: "none",
+                    }}
+                  >
+                    {companyDetails.number}
+                  </a>
+                </div>
+              </div>
+
+              <a
+                href={`https://wa.me/${companyDetails.number.replace(/[^0-9]/g, "")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fa-btn-ghost"
+                style={{ padding: "10px 16px", fontSize: 13 }}
+              >
+                <WhatsAppIcon size={17} />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <h4
+              style={{
+                fontSize: 17,
+                fontWeight: 600,
+                color: "var(--fa-white)",
+                marginBottom: 18,
+              }}
+            >
+              Explore
+            </h4>
+            <ul className="fa-footer-nav">
               <li>
-                <a href="https://www.facebook.com/">
-                  <i className="flaticon-facebook" />
-                </a>
+                <NavLink to="/">Home</NavLink>
               </li>
               <li>
-                <a href="https://twitter.com/">
-                  <i className="flaticon-twitter" />
-                </a>
+                <NavLink to="/services">All Services</NavLink>
               </li>
               <li>
-                <a href="https://www.linkedin.com/">
-                  <i className="flaticon-linkedin" />
-                </a>
+                <NavLink to="/web-development">Web Development</NavLink>
               </li>
               <li>
-                <a href="https://www.instagram.com/">
-                  <i className="flaticon-instagram" />
-                </a>
+                <NavLink to="/app-development">App Development</NavLink>
+              </li>
+              <li>
+                <NavLink to="/careers">Career Portal</NavLink>
+              </li>
+              <li>
+                <NavLink to="/about-us">About Us</NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact-us">Contact Us</NavLink>
+              </li>
+              <li>
+                <NavLink to="/inquiries">Excel &amp; Leads Export</NavLink>
               </li>
             </ul>
           </div>
-          <div className="sx-f-copy">
-            © {new Date().getFullYear()} by{" "}
-            <NavLink to="/index">Flamingoaura Private Limited.</NavLink> All rights reserved.
+
+          <div>
+            <h4
+              style={{
+                fontSize: 17,
+                fontWeight: 600,
+                color: "var(--fa-white)",
+                marginBottom: 18,
+              }}
+            >
+              Direct Connect
+            </h4>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <div className="fa-contact-info-card">
+                <span className="fa-contact-info-icon">
+                  <PhoneIcon size={18} />
+                </span>
+                <div>
+                  <a
+                    href={`tel:${companyDetails.number}`}
+                    style={{
+                      color: "var(--fa-white)",
+                      textDecoration: "none",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {companyDetails.number}
+                  </a>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  openServiceQuery({
+                    category: "Direct Mail Inquiry",
+                    serviceName: "General Consultation",
+                  })
+                }
+                className="fa-contact-info-card"
+                style={{
+                  width: "100%",
+                  textAlign: "left",
+                  cursor: "pointer",
+                  alignItems: "center",
+                }}
+              >
+                <span className="fa-contact-info-icon">
+                  <EmailIcon size={18} />
+                </span>
+                <div style={{ flex: 1 }}>
+                  <div style={{ color: "var(--fa-white)", fontWeight: 500 }}>
+                    {companyDetails.email}
+                  </div>
+                  <div style={{ fontSize: 12, color: "var(--fa-cyan)" }}>
+                    Click to send direct inquiry
+                  </div>
+                </div>
+              </button>
+
+              <div className="fa-contact-info-card">
+                <span className="fa-contact-info-icon">
+                  <LocationIcon size={18} />
+                </span>
+                <div>
+                  <p style={{ margin: 0, fontSize: 13.5, color: "var(--fa-muted)" }}>
+                    {companyDetails.address}
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        {/* FOOTER COPYRIGHT */}
-      </footer>
-    </>
+
+        <div className="fa-footer-bottom">
+          <div style={{ fontSize: 14, color: "var(--fa-muted)" }}>
+            © {new Date().getFullYear()} by{" "}
+            <NavLink
+              to="/"
+              style={{ color: "var(--fa-cyan)", textDecoration: "none" }}
+            >
+              Flamingoaura Private Limited.
+            </NavLink>{" "}
+            All rights reserved.
+          </div>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+            <a
+              href={`https://wa.me/${companyDetails.number.replace(/[^0-9]/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fa-btn-ghost"
+              style={{ padding: "8px 14px", fontSize: 12 }}
+            >
+              <WhatsAppIcon size={15} />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href={`mailto:${companyDetails.email}`}
+              className="fa-btn-ghost"
+              style={{ padding: "8px 14px", fontSize: 12 }}
+            >
+              <EmailIcon size={15} />
+              <span>Mail App</span>
+            </a>
+            <button
+              type="button"
+              onClick={() =>
+                openServiceQuery({
+                  category: "General Consultation",
+                  serviceName: "Custom Digital Transformation",
+                })
+              }
+              className="fa-btn-primary"
+              style={{ padding: "8px 14px", fontSize: 12 }}
+            >
+              <span>Request Quote</span>
+              <ArrowRightIcon size={14} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }
 
