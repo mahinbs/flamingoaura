@@ -1,33 +1,27 @@
-import { useEffect } from "react";
 import Banner from "../../../sections/common/banner";
-import SectionWhyChooseGlobal from "../../../sections/home/index/section-why-choose-global";
 import SectionWhyChooseUs1 from "../../../sections/home/index/section-why-choose-us1";
 import SectionServiceCategories from "../../../sections/home/index/section-service-categories";
-import CapabilityMarquee from "../../services/CapabilityMarquee";
-import SectionFeaturedWork from "../../services/SectionFeaturedWork";
-import ServiceQuerySection from "../../services/ServiceQuerySection";
+import SectionAboutCompany1 from "../../../sections/home/index/section-about-company1";
+import SectionVideo2 from "../../../sections/home/index2/section-video2";
+import SectionWhyChooseUs4 from "../../../sections/company/about/section-why-choose-us4";
+import { useEffect } from "react";
 import { loadScript } from "../../../../globals/constants";
 import banner from "../../../../assets/images/servicesbanner.webp";
-import { useDesignMode } from "../../../../context/DesignModeContext";
 
 function ServicesPage() {
-  const { designMode } = useDesignMode();
-
   useEffect(() => {
-    if (designMode === "original") {
-      loadScript("js/custom.js");
-    }
-  }, [designMode]);
+    loadScript("js/custom.js");
+  });
 
   return (
     <>
-      <Banner _data={{ img: banner, title: "All Services" }} />
-      <CapabilityMarquee />
-      <SectionWhyChooseGlobal />
+      <Banner _data={{ img: banner, title: "Services" }} />
       <SectionWhyChooseUs1 />
       <SectionServiceCategories />
-      <SectionFeaturedWork />
-      <ServiceQuerySection />
+      <SectionAboutCompany1 />
+      <SectionVideo2 />
+      <SectionWhyChooseUs4 />
+      {/* <SectionClients2 /> */}
     </>
   );
 }
